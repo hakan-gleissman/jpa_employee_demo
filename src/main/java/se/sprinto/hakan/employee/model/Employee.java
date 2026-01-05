@@ -1,9 +1,12 @@
 package se.sprinto.hakan.employee.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "employee")
@@ -18,8 +21,26 @@ public class Employee {
     private String fullName;
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
-    @Column(name = "created_at")
+
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    @OneToMany(
+            mappedBy = "employee",
+            cascade = {CascadeType.REMOVE, CascadeType.PERSIST}
+    )
+    private List<Task> tasks = new ArrayList<>();
+
+    // Getter och setter för tasks
+    public List<Task> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(List<Task> tasks) {
+        this.tasks = tasks;
+    }
+
 
     public Employee() {
     }
@@ -71,8 +92,7 @@ public class Employee {
                 ", email='" + email + '\'' +
                 ", fullName='" + fullName + '\'' +
                 ", startDate=" + startDate +
-                ", createdAt=" + createdAt +
-                '}';
+                ", createdAt=" + createdAt;
     }
 
     // getters och setters
